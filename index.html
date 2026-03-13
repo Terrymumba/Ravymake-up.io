@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>RAVY | Luxury Makeup Studio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<script type="module">
+  // Import Firebase
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "YOUR_KEY",
+    authDomain: "YOUR_DOMAIN",
+    projectId: "YOUR_ID",
+    storageBucket: "YOUR_BUCKET",
+    messagingSenderId: "YOUR_SENDER",
+    appId: "YOUR_APP_ID"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  window.auth = auth;
+  window.db = db;
+  window.createUserWithEmailAndPassword = createUserWithEmailAndPassword;
+  window.signInWithEmailAndPassword = signInWithEmailAndPassword;
+  window.signOut = signOut;
+  window.collection = collection;
+  window.addDoc = addDoc;
+</script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <img src="Log.jpg" class="logo" alt="Ravy">
+        <nav>
+            <ul id="menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#booking">Book</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">☰</div>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Redefining Beauty Experience</h1>
+            <p>Enhancing your natural elegance with professional artistry.</p>
+            <a href="#booking" class="btn">Book Appointment</a>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about">
+        <h2>About RAVY</h2>
+        <p>
+            RAVY Makeup Studio Redefining Beauty we offers premium bridal, graduation,
+            photoshoot, and event makeup services in Lusaka.
+            We focus on elegance, confidence, and flawless finishes.
+        </p>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="services">
+        <h2>Our Services & Prices </h2>
+        <div class="service-container">
+            <div class="card">
+                <h3>Bridal Makeup</h3>
+                <p>Elegant look perfect for your special day. <br><B> K500 </B></p>
+            </div>
+            <div class="card">
+                <h3>Graduation Glam</h3>
+                <p>Soft glam or bold looks for graduation celebrations. <br><B> K450 </B></p>
+            </div>
+            <div class="card">
+                <h3>Photoshoot Glow</h3>
+                <p>Striking makeup tailored for professional photos. <br><B> K500 </B></p>
+            </div>
+            <div class="card">
+                <h3>Everyday Glow</h3>
+                <p>Fresh and natural look for your daily routine. <br><B> K450 </B> </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="gallery">
+        <h2>Gallery</h2>
+        <br> <br>
+        <div class="gallery-grid">
+            <img src="Ravy.jpg"width="300" height="450" onclick="openLightbox(this.src)">
+            <img src="closeup.jpg"width="300" height="450"onclick="openLightbox(this.src)">
+            <img src="still.jpg" width="300" height="450"onclick="openLightbox(this.src)">
+            <img src="FBimg.jpg"width="300" height="450" onclick="openLightbox(this.src)">
+        </div>
+    </section>
+<section class="auth-section">
+    <div class="auth-container">
+
+        <div class="auth-box">
+            <h2>Create Account</h2>
+            <img src="Log.jpg" class="logo" alt="">
+            <input type="email" id="registerEmail" placeholder="Email">
+            <input type="password" id="registerPassword" placeholder="Password">
+            <button onclick="register()">Register</button>
+        </div>
+
+        <div class="auth-box">
+            <h2>Login</h2>
+            <img src="Log.jpg" class="logo" alt="">
+            <input type="email" id="loginEmail" placeholder="Email">
+            <input type="password" id="loginPassword" placeholder="Password">
+            <button onclick="login()">Login</button>
+        </div>
+
+    </div>
+</section>
+    <!-- LIGHTBOX -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-img">
+    </div>
+
+    <!-- BOOKING -->
+    <section id="booking" class="booking">
+        <h2>Book Appointment</h2>
+        <form>
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <input type="tel" placeholder="Phone Number" required>
+
+            <select required>
+                <option value="">Select Service</option>
+                <option>Bridal Makeup</option>
+                <option>Graduation Glam</option>
+                <option>Photoshoot Makeup</option>
+                <option>Event Makeup</option>
+            </select>
+
+            <input type="date" required>
+            <textarea placeholder="Additional Message"></textarea>
+
+            <button type="submit">Submit Booking</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <p>Follow Us</p>
+        <div class="socials">
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">TikTok</a>
+            <a href="+260972971710">WhatsApp</a>
+        </div>
+        <p>© 2026 RAVY Makeup Studio | woodlands 20 Mwapona Rd,Lusaka, Zambia</p>
+    </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
